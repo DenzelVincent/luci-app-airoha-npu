@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feed
     paths-ignore:
       - '**.md'
       - 'LICENSE'
@@ -40,6 +41,6 @@ jobs:
 
       - name: Shell syntax
         run: |
-          sh -n root/usr/libexec/rpcd/luci.airoha_npu
-          sh -n root/etc/init.d/airoha-npu
-          sh -n root/etc/uci-defaults/90-airoha-npu
+          sh -n luci-app-airoha-npu/root/usr/libexec/rpcd/luci.airoha_npu
+          sh -n luci-app-airoha-npu/root/etc/init.d/airoha-npu
+          sh -n luci-app-airoha-npu/root/etc/uci-defaults/90-airoha-npu

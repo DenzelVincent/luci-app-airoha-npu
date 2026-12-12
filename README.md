@@ -55,10 +55,31 @@
 
 ## 安装
 
-### 编译进固件
+> 本分支是 fork 的 **`feed` 分支**：包本体位于 `luci-app-airoha-npu/` 子目录，仓库根可直接作为 OpenWrt feed 源；fork 的 `main` 分支与[上游 Enceka 仓库](https://github.com/Enceka/luci-app-airoha-npu)保持同构。
+
+### 作为 feed 集成到 OpenWrt 编译（推荐）
 
 ```sh
-git clone https://github.com/Enceka/luci-app-airoha-npu.git package/luci-app-airoha-npu
+# 1. 声明 feed
+echo 'src-git airoha_npu https://github.com/DenzelVincent/luci-app-airoha-npu.git^feed' >>feeds.conf.default
+
+# 2. 更新并安装 feeds
+./scripts/feeds update airoha_npu
+./scripts/feeds install -a
+
+# 3. 在 menuconfig 中启用（LuCI -> Applications -> luci-app-airoha-npu）
+make menuconfig
+
+# 4. 编译
+make package/luci-app-airoha-npu/compile V=s
+```
+
+### 直接拷进编译树
+
+```sh
+git clone -b feed https://github.com/DenzelVincent/luci-app-airoha-npu.git /tmp/airoha-npu
+ln -s /tmp/airoha-npu/luci-app-airoha-npu package/luci-app-airoha-npu
+
 make menuconfig   # LuCI -> Applications -> luci-app-airoha-npu (+ luci-i18n-airoha-npu-zh-cn)
 make package/luci-app-airoha-npu/compile V=s
 ```
@@ -66,12 +87,12 @@ make package/luci-app-airoha-npu/compile V=s
 ### 手动部署到路由器（调试用）
 
 ```sh
-scp -O root/usr/libexec/rpcd/luci.airoha_npu root@router:/usr/libexec/rpcd/
-scp -O root/usr/share/luci/menu.d/luci-app-airoha-npu.json root@router:/usr/share/luci/menu.d/
-scp -O root/usr/share/rpcd/acl.d/luci-app-airoha-npu.json root@router:/usr/share/rpcd/acl.d/
-scp -O root/etc/init.d/airoha-npu root@router:/etc/init.d/
-scp -O root/etc/uci-defaults/90-airoha-npu root@router:/etc/uci-defaults/
-scp -O htdocs/luci-static/resources/view/airoha_npu/status.js root@router:/www/luci-static/resources/view/airoha_npu/
+scp -O luci-app-airoha-npu/root/usr/libexec/rpcd/luci.airoha_npu root@router:/usr/libexec/rpcd/
+scp -O luci-app-airoha-npu/root/usr/share/luci/menu.d/luci-app-airoha-npu.json root@router:/usr/share/luci/menu.d/
+scp -O luci-app-airoha-npu/root/usr/share/rpcd/acl.d/luci-app-airoha-npu.json root@router:/usr/share/rpcd/acl.d/
+scp -O luci-app-airoha-npu/root/etc/init.d/airoha-npu root@router:/etc/init.d/
+scp -O luci-app-airoha-npu/root/etc/uci-defaults/90-airoha-npu root@router:/etc/uci-defaults/
+scp -O luci-app-airoha-npu/htdocs/luci-static/resources/view/airoha_npu/status.js root@router:/www/luci-static/resources/view/airoha_npu/
 
 ssh root@router 'chmod +x /usr/libexec/rpcd/luci.airoha_npu /etc/init.d/airoha-npu /etc/uci-defaults/90-airoha-npu && rm -rf /tmp/luci-indexcache* /tmp/luci-modulecache /tmp/.airoha_npu_static.cache && /etc/init.d/airoha-npu enable && /etc/init.d/rpcd restart'
 ```
