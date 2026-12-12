@@ -6,14 +6,11 @@
 
 ## 界面截图
 
-### CPU 频率与 NPU 状态
-![CPU 频率与 NPU 状态](screenshots/cpu-frequency.png)
+### 芯片状态总览
+![芯片状态总览](screenshots/芯片状态-1.png)
 
-### Frame Engine 与硬件卸载
-![Frame Engine 与硬件卸载](screenshots/npu-offload-engine.png)
-
-### PPE 硬件流表
-![PPE 硬件流表](screenshots/ppe-flow-table.png)
+### 实时趋势、端口状态与终端流量
+![实时趋势、端口状态与终端流量](screenshots/芯片状态-2.png)
 
 ---
 
