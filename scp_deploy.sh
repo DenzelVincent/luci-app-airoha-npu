@@ -13,13 +13,22 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PKG_DIR="$SCRIPT_DIR/luci-app-airoha-npu"
 
 # SSH ControlMaster: 首次连接输入密码后，后续连接复用（10分钟超时）
+# Windows 自带 OpenSSH 不支持 ControlMaster，此时退回普通连接（建议先配置公钥免密）
 CTRL_DIR="${TMPDIR:-/tmp}/luci-deploy-$$"
-mkdir -p "$CTRL_DIR"
 CTRL_SOCK="$CTRL_DIR/ssh.sock"
-SSH_OPTS="-o ControlMaster=auto -o ControlPath=$CTRL_SOCK -o ControlPersist=600 -o ConnectTimeout=10"
+USE_CTRL=0
+SSH_OPTS="-o ConnectTimeout=10"
+case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*) ;;
+    *)
+        mkdir -p "$CTRL_DIR"
+        SSH_OPTS="-o ControlMaster=auto -o ControlPath=$CTRL_SOCK -o ControlPersist=600 -o ConnectTimeout=10"
+        USE_CTRL=1
+        ;;
+esac
 
 cleanup() {
-    ssh $SSH_OPTS -O exit "$TARGET" 2>/dev/null
+    [ "$USE_CTRL" -eq 1 ] && ssh $SSH_OPTS -O exit "$TARGET" 2>/dev/null
     rm -rf "$CTRL_DIR"
 }
 trap cleanup EXIT
