@@ -4,6 +4,17 @@
 
 本仓库在早期开源实现基础上独立演进，不再跟随上游裁剪路线；通过 Device Tree 与 sysfs 自动发现板卡硬件拓扑，同时兼容**纯有线设备**（如 Nokia XG-040G-MD）与**带无线 / PON / 多网口设备**（如 FiberHome HG5585F-CT/CU、H3C HM2004-DU、ZN515XG-D 等）。
 
+## 界面截图
+
+### CPU 频率与 NPU 状态
+![CPU 频率与 NPU 状态](screenshots/cpu-frequency.png)
+
+### Frame Engine 与硬件卸载
+![Frame Engine 与硬件卸载](screenshots/npu-offload-engine.png)
+
+### PPE 硬件流表
+![PPE 硬件流表](screenshots/ppe-flow-table.png)
+
 ---
 
 ## 核心特性
